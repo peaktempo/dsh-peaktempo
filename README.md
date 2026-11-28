@@ -1,12 +1,34 @@
-# PeakTempo
+<p align="center">
+  <img src="icon.svg" alt="PeakTempo logo" width="96" />
+</p>
 
-**Smarter timing, save your tokens.**
+<h1 align="center">PeakTempo</h1>
+
+<p align="center"><strong>Smarter timing, save your tokens.</strong></p>
 
 A local-first pricing and workload-planning plugin compatible with DeepSeek Harness. See reference pricing periods, estimate token costs and choose suitable off-peak windows directly from the conversation header.
 
 **Version 1.0.0-rc.1** · Release candidate · Target host: DeepSeek Harness 0.2.2-rc.5.
 
 PeakTempo estimates monetary costs, not reductions in token counts. Actual billing for your active route is unverified.
+
+## Product preview
+
+<p align="center">
+  <img src="docs/screenshots/02-overview-light.png" alt="PeakTempo pricing overview in light mode" width="48%" />
+  <img src="docs/screenshots/08-overview-dark.png" alt="PeakTempo pricing overview in dark mode" width="48%" />
+</p>
+
+<p align="center"><em>Light and dark appearance — off-peak reference pricing.</em></p>
+
+<p align="center">
+  <img src="docs/screenshots/04-seven-day-forecast.png" alt="Seven-day reference pricing forecast with peak and off-peak intervals" width="48%" />
+  <img src="docs/screenshots/05-cost-calculator.png" alt="Flash cost calculator comparing peak and off-peak estimates for example token counts" width="48%" />
+</p>
+
+<p align="center"><em>Seven-day forecast and example cost comparison.</em></p>
+
+[View the full screenshot gallery](docs/screenshots/README.md) on GitHub. Captures show the release candidate using reference pricing as of November 2026, not live billing. The display-zone name is removed from the overview captures for privacy. Example token counts are illustrative. Gallery images are repository documentation and are not included in the offline release ZIPs.
 
 ## Features
 
