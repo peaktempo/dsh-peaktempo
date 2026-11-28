@@ -138,7 +138,7 @@ The maintainer reports successful normal use in a local installation. The full a
    then link that built directory using the same process.
 2. Observe the installation result and any warnings. If restart is required, restart DSH.
    In a selected session (no prompt/model request needed), confirm one PeakTempo chip in
-   the right header utilities. Confirm the English/Chinese title and Minimal Summit icon in Plugins.
+   the right header utilities. Confirm the English/Chinese title and Inverted Contour icon in Plugins.
 3. Resize from wide to narrow; open the popover; verify the verified red/blue indicators and the independent pattern toggle via Settings, Automatic default, live DSH light/dark switching, manual overrides, visible card borders, fixed title/navigation/× while scrolling, section scroll reset, forced colors,
    Tab focus, Enter/Space, Escape, outside dismissal, tooltip and screen-reader name. Verify no header overlap or
    clipping of adjacent host controls. Reference timeline may be colored; the billing applicability must remain unverified.
