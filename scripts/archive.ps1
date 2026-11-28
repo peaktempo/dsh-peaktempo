@@ -60,7 +60,13 @@ function Assert-AllowlistedZip([string]$archivePath, [string[]]$entries) {
             $original = [IO.File]::ReadAllBytes((Join-Path $projectRoot $entry.FullName))
             if ([Convert]::ToBase64String($memory.ToArray()) -cne [Convert]::ToBase64String($original)) { throw "Archive mismatch: $($entry.FullName)" }
             $text = [Text.Encoding]::UTF8.GetString($memory.ToArray())
-            if ($text -match '(?i)sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----|C:\\Users\\|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}') { throw "Potential secret or personal path in $($entry.FullName)" }
+            if ($text -match '(?i)sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY-----|C:\\Users\\|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}') { throw "Potential secret or personal path in $($entry.FullName)" }
+            # Permit only the maintainer-approved public contact in SECURITY.md.
+            # Match the complete address; never exempt other email addresses or secret patterns.
+            foreach ($email in [regex]::Matches($text, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')) {
+                if ($entry.FullName -ceq 'SECURITY.md' -and $email.Value -cmatch '^peaktempo[.]dev@gmail[.]com$') { continue }
+                throw "Potential private email address in $($entry.FullName)"
+            }
             $memory.Dispose()
         }
     } finally { $check.Dispose() }

@@ -6,7 +6,11 @@ The current candidate is `1.0.0-rc.1`, targeting DeepSeek Harness `0.2.2-rc.5`. 
 
 ## Reporting vulnerabilities
 
-Once the public repository is established, use its private vulnerability-reporting feature if enabled. Do not post exploitable details, credentials or personal information in public issues. If private reporting is not available, use the project contact listed on the verified repository when available, or request a private channel without disclosing details. No reporting endpoint or response-time commitment is established by this offline candidate.
+Use [GitHub private vulnerability reporting](https://github.com/peaktempo/dsh-peaktempo/security/advisories) when available. On the repository’s Security Advisories page, select **Report a vulnerability**. This feature is planned for the public repository and may not be available before launch.
+
+If private reporting is unavailable, email the dedicated project contact at <peaktempo.dev@gmail.com>. Do not post exploitable details, credentials or personal information in public issues or pull requests. Use [GitHub Issues](https://github.com/peaktempo/dsh-peaktempo/issues) for ordinary bugs and feature requests, not confidential vulnerability reports.
+
+Reports are reviewed by the maintainer as availability permits. No guaranteed response time or ongoing support commitment is established. Please coordinate public disclosure with the maintainer so a fix or mitigation can be prepared where feasible.
 
 Include the plugin and host versions, affected platform, minimal reproduction, expected/actual behavior and potential impact. Use synthetic data. Do not send personal logs or unredacted screenshots.
 
