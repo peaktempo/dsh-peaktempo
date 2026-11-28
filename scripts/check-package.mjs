@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 const locales=['en','zh','es','de','fr','ja','ko','pt','ru','id'];
 const manifest=JSON.parse(readFileSync('package.json','utf8'));
 for (const [key,file] of Object.entries(manifest.exports)) {
-  if(key.includes('*')) for(const lang of locales) assert.ok(existsSync(file.replace('*',lang)));
+  if(key.includes('*')) for(const lang of locales) assert.ok(existsSync(file.replaceAll('*',lang)));
   else assert.ok(statSync(file).isFile(), `Missing export ${key}`);
 }
 assert.equal(manifest.name,'dsh-peaktempo');
