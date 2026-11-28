@@ -12,4 +12,13 @@ Initial public release candidate prepared from the approved private development 
 - Clean `peaktempo.*` storage namespace; earlier private preview data is not migrated.
 - Deterministic client build and archive tooling; MIT license and public-facing documentation.
 
-The approved implementation is unchanged by the public-release packaging pass. The maintainer reports 67 passing automated tests on the approved baseline and successful normal use in a local host installation. Full native acceptance and the public packaging toolchain rerun remain separate verification gates.
+### Public release preparation
+
+- Finalized the Inverted Contour visual identity and production branding assets.
+- Added GitHub README product previews and a privacy-reviewed screenshot gallery, including a clearly identified simulated peak-state indicator.
+- Established security reporting channels and refined archive privacy safeguards.
+- Configured repository dependency monitoring.
+
+The compiled application client remains unchanged from the approved implementation. The maintainer reports 67 passing automated tests, successful local package and archive verification, and normal operation in DeepSeek Harness 0.2.2-rc.5 on Windows, including verification of the updated icon in light and dark appearances.
+
+Full Web, sleep/resume, notification and assistive-technology acceptance remains unestablished. Final release artifact verification remains pending.

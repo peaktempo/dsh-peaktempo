@@ -2,7 +2,7 @@
 
 PeakTempo was developed independently using AI-assisted software development with human-directed product requirements, design, review and testing. The maintainer confirms the necessary rights to license the code and assets under MIT. This is a maintainer declaration, not an independent legal certification. Copyright attribution uses the maintainer's project pseudonym.
 
-The approved development baseline records original implementation, a custom two-path SVG icon and independently transcribed reference pricing/calendar facts. No copied host source or bundled third-party runtime library is declared. The host supplies React; `src/host-contract.ts` contains narrow structural descriptions of verified integration signatures, not a complete SDK. Host software remains subject to its own license and terms.
+The approved development baseline records original implementation, a custom Inverted Contour SVG icon developed through AI-assisted design and human-directed refinement and independently transcribed reference pricing/calendar facts. No copied host source or bundled third-party runtime library is declared. The host supplies React; `src/host-contract.ts` contains narrow structural descriptions of verified integration signatures, not a complete SDK. Host software remains subject to its own license and terms.
 
 Locked development dependencies (not included in the runtime archive):
 

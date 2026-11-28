@@ -52,8 +52,8 @@
     "archive": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/archive.ps1"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
-    "@types/react": "18.3.27"
+    "@types/react": "18.3.27",
+    "typescript": "5.9.3"
   },
   "author": "PeakTempo",
   "keywords": [
@@ -64,5 +64,13 @@
     "pricing",
     "workload-planning",
     "local-first"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peaktempo/dsh-peaktempo.git"
+  },
+  "homepage": "https://github.com/peaktempo/dsh-peaktempo#readme",
+  "bugs": {
+    "url": "https://github.com/peaktempo/dsh-peaktempo/issues"
+  }
 }
