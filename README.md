@@ -14,6 +14,16 @@ PeakTempo estimates monetary costs, not reductions in token counts. Actual billi
 
 ## Product preview
 
+### Conversation header indicator
+
+Monitor peak and off-peak reference pricing directly from the conversation header.
+
+| Off-peak — live capture | Peak — simulated example |
+| :---: | :---: |
+| <img src="docs/screenshots/01-header-off-peak.png" alt="Off-peak header indicator" width="221" /> | <img src="docs/screenshots/09-header-peak-simulated.png" alt="Simulated weekday peak header indicator" width="214" /> |
+
+### Pricing dashboard
+
 <p align="center">
   <img src="docs/screenshots/02-overview-light.png" alt="PeakTempo pricing overview in light mode" width="48%" />
   <img src="docs/screenshots/08-overview-dark.png" alt="PeakTempo pricing overview in dark mode" width="48%" />
