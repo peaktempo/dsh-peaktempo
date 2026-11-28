@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/.build/
+/dist/*
+!/dist/client.js
+
+# Local caches and release staging
+/.cache/
+/artifacts/
+
+# Logs, environment and package archives
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+*.tgz
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db

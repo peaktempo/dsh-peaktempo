@@ -1,0 +1,68 @@
+{
+  "name": "dsh-peaktempo",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "DeepSeek reference pricing, cost estimates and off-peak planning. Local-first and offline; active-route billing unverified.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "dist/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "PRIVACY.md",
+    "SECURITY.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/clean.mjs && tsc && node scripts/build.mjs",
+    "test": "npm run build && node --test tests/core.test.mjs tests/features.test.mjs tests/planning.test.mjs tests/adapter.test.mjs && npm run check:dist",
+    "test:core": "tsc && node scripts/prepare-tests.mjs && node --test tests/core.test.mjs",
+    "test:features": "tsc && node scripts/prepare-tests.mjs && node --test tests/features.test.mjs",
+    "test:planning": "tsc && node scripts/prepare-tests.mjs && node --test tests/planning.test.mjs",
+    "test:adapter": "tsc && node scripts/prepare-tests.mjs && node --test tests/adapter.test.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "archive": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/archive.ps1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "18.3.27"
+  },
+  "author": "PeakTempo",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "off-peak",
+    "token-cost",
+    "pricing",
+    "workload-planning",
+    "local-first"
+  ]
+}

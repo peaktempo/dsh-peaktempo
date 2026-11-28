@@ -1,0 +1,4 @@
+- insert:
+    - id: peaktempo
+      name: dsh-peaktempo
+      config: {}
