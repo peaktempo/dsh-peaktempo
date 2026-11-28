@@ -31,6 +31,8 @@ test('holiday uncertainty, calendar gap, freshness and staged boundary constrain
  assert.equal(pl.plan(historical,r).slot,null);
  const confirmed={...historical,calendar:{...historical.calendar,interpretation:'confirmed'}};assert.equal(pl.plan(confirmed,r).slot.start,r.now);
  assert.equal(pl.plan(policy,request('2026-12-30T10:00:00Z')).slot,null);
+ const missing={...policy,calendar:{...policy.calendar,coverage:null,holidayDates:[],makeUpWorkDates:[]}};
+ assert.equal(pl.plan(missing,request('2026-11-26T04:00:00Z')).slot,null);
  const before=request('2026-11-26T23:00:00Z',{durationMinutes:61});assert.equal(pl.plan(policy,before,at('2026-11-27T00:00:00Z')).slot,null);
  assert.equal(pl.plan(policy,request('2026-11-26T02:00:00Z',{earliest:at('2026-12-04T02:00:00Z')})).slot,null);
  assert.throws(()=>pl.plan(policy,{...before,durationMinutes:0}));assert.throws(()=>pl.plan(policy,{...before,marginMinutes:-1}));
@@ -60,6 +62,26 @@ test('staged policy activation, forecast cutoff, stricter stale handling and off
  const denied={getItem(){throw Error('denied');},setItem(){throw Error('denied');}};assert.equal(ps.saveHistory(denied,h),false);assert.equal(ps.readHistory(denied,now)[0],policy);
  assert.equal(e.evaluate(old.policy,now+5*24*H).freshness,'stale');assert.equal(ps.policyView(h,now,366).policy.reviewAfterDays,30);
 });
+test('extended bundled calendar replaces the previous baseline without discarding manual policies',()=>{
+ const previous=structuredClone(policy);
+ previous.policyVersion='deepseek-2026-11-26.1';
+ previous.calendar.version='CN-StateCouncil-2025-7-2026';
+ previous.calendar.coverage.until='2027-01-01';
+ previous.calendar.holidayDates=previous.calendar.holidayDates.filter(d=>d<'2027-01-01');
+ previous.calendar.makeUpWorkDates=previous.calendar.makeUpWorkDates.filter(d=>d<'2027-01-01');
+ previous.calendar.sources=previous.calendar.sources.slice(0,2);
+ const s=store(),now=at('2026-11-26T10:00:00Z');
+ assert.ok(ps.saveHistory(s,[previous]));
+ assert.equal(ps.readHistory(s,now)[0],policy);
+ assert.equal(ps.readHistory(s,now)[0].calendar.coverage.until,'2028-01-01');
+ const manual=candidate({calendar:structuredClone(previous.calendar)});
+ assert.ok(ps.saveHistory(s,[previous,manual]));
+ const restored=ps.readHistory(s,now);
+ assert.equal(restored[0],policy);
+ assert.deepEqual(restored[1],manual);
+ assert.equal(ps.policyView(restored,at('2026-11-27T02:00:00Z'),30).active.policyVersion,manual.policyVersion);
+});
+
 test('provider unknown and third-party never get personal rates, even with official alias',()=>{
  const now=at('2026-11-26T02:00:00Z');for(const kind of ['unknown','other'])for(const modelId of ['deepseek-v4-flash','custom-model']){const v=e.evaluate(policy,now,{kind,modelId});assert.equal(v.rates,null);assert.equal(v.applicability,kind==='other'?'unsupported':'reference-only');}
  assert.equal(e.evaluate(policy,now,{kind:'official-deepseek-api',modelId:'deepseek-v4-flash'}).modelId,'deepseek-flash');

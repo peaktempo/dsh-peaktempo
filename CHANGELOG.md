@@ -18,7 +18,8 @@ Initial public release candidate prepared from the approved private development 
 - Added GitHub README product previews and a privacy-reviewed screenshot gallery, including a clearly identified simulated peak-state indicator.
 - Established security reporting channels and refined archive privacy safeguards.
 - Configured repository dependency monitoring.
+- Extended the bundled Chinese public holiday calendar through December 31, 2027, without changing reference pricing rates, pricing hours or the 30-day review threshold.
 
-The compiled application client remains unchanged from the approved implementation. The maintainer reports 67 passing automated tests, successful local package and archive verification, and normal operation in DeepSeek Harness 0.2.2-rc.5 on Windows, including verification of the updated icon in light and dark appearances.
+The application logic remains unchanged from the approved implementation; the compiled client incorporates the extended bundled calendar. Automated regression and packaged-runtime verification results are recorded in the release notes. The maintainer previously confirmed normal operation in DeepSeek Harness 0.2.2-rc.5 on Windows, including verification of the updated icon in light and dark appearances.
 
 Full Web, sleep/resume, notification and assistive-technology acceptance remains unestablished. Final release artifact verification remains pending.

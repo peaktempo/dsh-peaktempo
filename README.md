@@ -64,7 +64,7 @@ The maintainer has confirmed normal operation of the approved runtime in a local
 
 No plugin network requests, telemetry, credentials, prompt access, automatic task execution or automatic updates. Settings and reviewed policy data remain local when storage is available. See [Privacy](PRIVACY.md).
 
-PeakTempo uses [official reference pricing](https://api-docs.deepseek.com/quick_start/pricing/). Third-party, custom and proxy routes are not guaranteed discounts. Stale and unknown periods are identified; holiday billing interpretation is provisional. Bundled policy checked on 2026-11-26, with a 30-day review threshold and calendar coverage through 2026-12-31. Check current official pricing before relying on estimates. Updates are manually reviewed; validation is not source authentication.
+PeakTempo uses [official reference pricing](https://api-docs.deepseek.com/quick_start/pricing/). Third-party, custom and proxy routes are not guaranteed discounts. Stale and unknown periods are identified; holiday billing interpretation is provisional. Bundled policy checked on 2026-11-26, with a 30-day review threshold and calendar coverage through 2027-12-31. Check current official pricing before relying on estimates. Updates are manually reviewed; validation is not source authentication.
 
 ## Development and support
 

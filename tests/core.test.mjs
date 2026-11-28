@@ -24,8 +24,8 @@ const official = { kind: 'official-deepseek-api', modelId: 'deepseek-flash' };
 test('bundled policy is immutable, current baseline values and authoritative coverage', () => {
   assert.ok(Object.isFrozen(bundledPolicy.models[0].offPeak));
   assert.throws(() => { bundledPolicy.models[0].offPeak.output = '0'; });
-  assert.equal(bundledPolicy.calendar.holidayDates.length, 33);
-  assert.deepEqual(bundledPolicy.calendar.coverage, { from: '2026-01-01', until: '2027-01-01' });
+  assert.equal(bundledPolicy.calendar.holidayDates.length, 62);
+  assert.deepEqual(bundledPolicy.calendar.coverage, { from: '2026-01-01', until: '2028-01-01' });
   const m = lookupModel(bundledPolicy, 'deepseek-flash');
   assert.deepEqual(m.peak, { cacheHit: '0.006', cacheMiss: '0.30', output: '1.20' });
   assert.deepEqual(lookupModel(p, 'deepseek-v4-pro').offPeak, { cacheHit: '0.022', cacheMiss: '0.66', output: '1.98' });
@@ -84,13 +84,38 @@ test('missing and year-end coverage remain explicit; civil dates do not use host
   assert.equal(evaluate(missing, at('2026-11-23T02:00:00Z')).period, 'unknown');
   assert.equal(evaluate(missing, at('2026-11-28T02:00:00Z')).period, 'off-peak');
   assert.equal(evaluate(missing, at('2026-11-28T02:00:00Z')).confidence, 'unknown');
-  const edge = at('2026-12-31T16:00:00Z');
-  assert.equal(civilDate(edge, 'Asia/Shanghai'), '2027-01-01');
+  const edge = at('2027-12-31T16:00:00Z');
+  assert.equal(civilDate(edge, 'Asia/Shanghai'), '2028-01-01');
   assert.equal(evaluate(p, edge-1).calendar, 'covered');
   assert.equal(evaluate(p, edge).calendar, 'missing');
-  assert.equal(evaluate(p, at('2027-01-01T02:00:00Z')).period, 'unknown');
+  assert.equal(evaluate(p, at('2028-01-03T02:00:00Z')).period, 'unknown');
   const spans = intervals(p, edge-1, edge+1);
   assert.equal(spans.length, 2); assert.equal(spans[1].start, edge);
+});
+
+test('2027 holiday coverage preserves provisional interpretation and pricing freshness', () => {
+  const fresh = fixture(v => {
+    v.effectiveAt = '2027-01-01T00:00:00.000Z';
+    v.verifiedAt = '2027-01-01T00:00:00.000Z';
+  });
+  assert.equal(bundledPolicy.calendar.makeUpWorkDates.length, 11);
+  for (const d of ['2027-01-01','2027-02-05','2027-04-05','2027-05-03','2027-06-09','2027-09-15','2027-10-01']) {
+    const e = evaluate(fresh, at(d+'T02:00:00Z'), official);
+    assert.equal(e.calendar, 'covered');
+    assert.equal(e.period, 'off-peak');
+    assert.equal(e.confidence, 'provisional');
+    assert.ok(e.reasons.includes('holiday-interpretation-unconfirmed'));
+    assert.equal(e.rates, null);
+  }
+  for (const d of ['2027-01-31','2027-02-14','2027-05-08','2027-09-26','2027-10-09']) {
+    assert.ok(fresh.calendar.makeUpWorkDates.includes(d));
+    assert.equal(evaluate(fresh, at(d+'T02:00:00Z')).period, 'off-peak');
+  }
+  assert.equal(evaluate(fresh, at('2027-01-04T02:00:00Z')).period, 'peak');
+  const stale = evaluate(bundledPolicy, at('2027-01-04T02:00:00Z'), official);
+  assert.equal(stale.calendar, 'covered');
+  assert.equal(stale.freshness, 'stale');
+  assert.equal(stale.rates, null);
 });
 
 test('freshness, effective dates, provider and model are independent', () => {
@@ -153,7 +178,7 @@ for (const [name, change] of [
   ['negative price',v=>v.models[0].peak.output='-1'], ['infinite price',v=>v.models[0].peak.output=Infinity],
   ['numeric price',v=>v.models[0].peak.output=1.2], ['duplicate alias',v=>v.models[1].aliases=['deepseek-flash']],
   ['unreal date',v=>v.calendar.holidayDates=['2026-02-30']], ['coverage',v=>v.calendar.coverage.until='2025-01-01'],
-  ['outside coverage',v=>v.calendar.holidayDates=['2027-01-01']], ['HTTP source',v=>v.sources=['http://example.com']],
+  ['outside coverage',v=>v.calendar.holidayDates=['2028-01-01']], ['HTTP source',v=>v.sources=['http://example.com']],
   ['schema',v=>v.schemaVersion=2], ['unknown field',v=>v.execute='alert(1)'],
   ['invalid instant',v=>v.verifiedAt='2026-02-30T00:00:00.000Z'],
   ['conflicting exception',v=>v.calendar.makeUpWorkDates=['2026-01-01']],

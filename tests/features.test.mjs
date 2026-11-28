@@ -34,7 +34,7 @@ test('seven-day forecast covers exact spans and correct weekly off-peak hours',(
 });
 test('forecast marks stale, holiday ambiguity and missing coverage without counting unverified time',()=>{
   const [holiday]=f.forecast(historical,'2026-10-01','UTC',1); assert.ok(holiday.spans.some(s=>s.evaluation.reasons.includes('holiday-interpretation-unconfirmed'))); assert.equal(holiday.verifiedOffPeakMs/hour,17);
-  const days=f.forecast(policy,'2026-12-30','Asia/Shanghai'); assert.ok(days.some(d=>d.spans.some(s=>s.evaluation.reasons.includes('calendar-out-of-coverage')))); assert.ok(days.every(d=>d.verifiedOffPeakMs===0));
+  const days=f.forecast(policy,'2027-12-30','Asia/Shanghai'); assert.ok(days.some(d=>d.spans.some(s=>s.evaluation.reasons.includes('calendar-out-of-coverage')))); assert.ok(days.every(d=>d.verifiedOffPeakMs===0));
 });
 test('cost reference, Pro, cache extremes, fractional expected cache and exact tiny prices',()=>{
   assert.deepEqual(c.estimate(policy,'deepseek-flash',{input:500000,output:100000,cacheBp:4000}),{peak:'0.2112',offPeak:'0.1056',difference:'0.1056'});

@@ -112,7 +112,7 @@ test('chip reference timeline, transition-first tooltip, fixed colors/language, 
   assert.equal(stopped,true); harness.rerender(); tree=harness.render(); assert.equal(tree.children[1].props['aria-expanded'],false);
   harness.setNow(Date.parse('2026-11-26T04:00:00Z')); harness.window.fire('focus'); harness.rerender(); tree=harness.render(); button=tree.children[1];
   assert.equal(button.children[1].children[0],'Off-peak'); assert.notEqual(button.children[0].children[1].props.style.left,marker);
-  harness.setNow(Date.parse('2027-01-01T02:00:00Z')); harness.window.fire('pageshow'); harness.rerender(); tree=harness.render();
+  harness.setNow(Date.parse('2028-01-03T02:00:00Z')); harness.window.fire('pageshow'); harness.rerender(); tree=harness.render();
   assert.match(tree.children[1].props.title,/Date outside verified calendar coverage/);
   assert.match(tree.children[1].props.title,/Pricing reference needs review/);
   assert.doesNotMatch(tree.children[1].props.title,/50% lower/);
